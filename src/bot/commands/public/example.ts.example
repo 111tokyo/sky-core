@@ -1,0 +1,33 @@
+import { MessageFlags, SlashCommandBuilder, SlashCommandStringOption } from 'discord.js';
+import { Command } from '../../../typings/decorators';
+import type { ExtendedCommandInteraction } from '../../../typings/types';
+
+@Command({
+  name: 'example',
+  description: 'An example command',
+  descriptionLocalizations: { fr: 'Une commande exemple' },
+  options: (builder: SlashCommandBuilder) =>
+    builder.addStringOption((option: SlashCommandStringOption) =>
+      option
+        .setName('input')
+        .setDescription('The input to echo back')
+        .setDescriptionLocalization('fr', "L'entrée à renvoyer")
+        .setRequired(false)
+    ),
+  extras: {
+    cooldown: 5000, 
+    needConnection: true, 
+  },
+})
+export default class ExampleCommand {
+  async execute(interaction: ExtendedCommandInteraction) {
+    const client = interaction.userClient;
+    const input = interaction.options.getString('input');
+
+    
+    await interaction.reply({
+      content: `Example command executed! Input: ${input || 'None'}`,
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+}

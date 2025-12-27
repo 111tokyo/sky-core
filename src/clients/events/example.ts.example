@@ -1,0 +1,14 @@
+import type { Message } from 'discord-sb.js';
+import { Event } from '../../typings/decorators';
+import type { Client } from '../../typings/interfaces';
+
+@Event({
+  name: 'messageCreate',
+  once: false,
+})
+export default class ExampleEvent {
+  async execute(message: Message, client: Client) {
+    
+    console.log(`Message received: ${message.content}`);
+  }
+}

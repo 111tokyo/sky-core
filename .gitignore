@@ -1,0 +1,67 @@
+# dependencies (bun install)
+node_modules
+
+# output
+out
+dist
+dist-ssr
+*.tgz
+.wrangler
+.output
+.vercel
+.netlify
+.vinxi
+app.config.timestamp_*.js
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+*.log
+_.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+.env*.local
+*.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# IntelliJ based IDEs
+.idea
+.project
+.classpath
+*.launch
+.settings/
+
+# VSCode
+.vscode/*
+!.vscode/extensions.json
+
+# Finder (MacOS) folder config
+.DS_Store
+
+# System Files
+Thumbs.db
+
+# Visual Studio
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temp
+gitignore
+
+/drizzle
